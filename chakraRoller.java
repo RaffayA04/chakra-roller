@@ -1,6 +1,7 @@
 package Practice;
 import java.util.*;
 import java.util.random.*;
+import java.util.function.Supplier;
 
 public class chakraRoller {
 	static int reserves;
@@ -8,11 +9,14 @@ public class chakraRoller {
 	static int dieCount;
 	static Scanner console = new Scanner (System.in);
 	static Random rand = new Random();
-
+	static List<Integer> list = new ArrayList<Integer>();
+	static int dice;
+	
 	public static void main(String[] args) {
 		
 		age();
 		chakraDice();
+		//tipTheScales();
 
 	}
 	
@@ -56,24 +60,28 @@ public class chakraRoller {
 	}
 	public static void reserveCalc()
 	{
-		int dice;
+		//int dice;
 		for (int i = 1; i<=dieCount; i++) 
 		{
 			dice = rand.nextInt(10)+1;
+			list.add(dice);
 			if (dice >=9) {
 				dieCount++;
+			list.add(dice);
 			}
-			System.out.print(dice + " ");
 			
 			reserves += dice;
+			
 				
 		}
-		System.out.println("\nYour chakra reserves are at: " + reserves * 10);
+		int sum = list.stream().mapToInt(Integer::intValue).sum();
+		System.out.println(list.toString());
+		System.out.println("\nYour chakra reserves are at: " + sum * 10);
 	}
-	public static void tipTheScales() {
+	/*public static void tipTheScales() {
 		System.out.println("Do you have a KKG? Y or N: ");
 		String reply = console.next();
-		if (reply.equalsIgnoreCase("Y"))
+		if (reply.equalsIgnoreCase("N"))
 		{
 			System.out.println("You have 3 TTS, would you like to A) Maximize the lowest roll or B) Re-roll the lowest?");
 		}
@@ -84,14 +92,17 @@ public class chakraRoller {
 		if (ttsReply.equalsIgnoreCase("A"))
 		{
 			System.out.println("Replace your lowest roll with a 10, exploding dice are as follows: ");
-			for(int i = 1; i<=dieCount; i++)
+			int dice;
+			int j = 1;
+			for(int i = 0; i<j; i++)
 			{
+				dice = rand.nextInt(10 + 1 );
 				if(dice>=9)
 				{
-					dieCount++;
+					j = i++;
 				}
 				System.out.print(dice + " ");
 			}
 		}
-	}
+	} */
 }

@@ -71,9 +71,27 @@ public class chakraRoller {
 		System.out.println("\nYour chakra reserves are at: " + reserves * 10);
 	}
 	public static void tipTheScales() {
-		System.out.println("Do you have a KKG?");
-		//if no
-		System.out.println("You have 3 TTS, would you like to A) Maximize the lowest roll or B) Re-roll the lowest?");
-		//if a
+		System.out.println("Do you have a KKG? Y or N: ");
+		String reply = console.next();
+		if (reply.equalsIgnoreCase("Y"))
+		{
+			System.out.println("You have 3 TTS, would you like to A) Maximize the lowest roll or B) Re-roll the lowest?");
+		}
+		else {
+			System.out.println("You have 2 TTS, would you like to A) Maximize the lowest roll or B) Re-roll the lowest?");
+		}
+		String ttsReply = console.next();
+		if (ttsReply.equalsIgnoreCase("A"))
+		{
+			System.out.println("Replace your lowest roll with a 10, exploding dice are as follows: ");
+			for(int i = 1; i<=dieCount; i++)
+			{
+				if(dice>=9)
+				{
+					dieCount++;
+				}
+				System.out.print(dice + " ");
+			}
+		}
 	}
 }

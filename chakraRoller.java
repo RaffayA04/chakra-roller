@@ -11,13 +11,13 @@ public class chakraRoller {
 	static Random rand = new Random();
 	static List<Integer> list = new ArrayList<Integer>();
 	static int dice;
-	static int TTS;
+	static int TTS = 2;
 	
 	public static void main(String[] args) {
 		
 		age();
 		chakraDice();
-		tipTheScales();
+		tipTheScalesKKG();
 
 	}
 	
@@ -79,26 +79,65 @@ public class chakraRoller {
 		System.out.println(list.toString());
 		System.out.println("\nYour chakra reserves are at: " + sum * 10);
 	}
-	public static void tipTheScales() {
-		System.out.println("Do you have a KKG? A) Elemental, B) Dual Elemental, C) Custom, D) Dojutsu, E) None");
+	
+	public static void tipTheScalesKKG()
+	{
+		do {
+			System.out.println("Do you have a KKG? A) Elemental, B) Dual Elemental, C) Custom, D) Dojutsu, E) None" );
+			String reply = console.next();
+			if (reply.equalsIgnoreCase("A")) 
+			{
+				tipTheScalesChoice();
+			}
+			
+			else if (reply.equalsIgnoreCase("B"))
+			{
+				TTS -= 1;
+				tipTheScalesChoice();
+			}
+			else if (reply.equalsIgnoreCase("C"))
+			{
+				TTS -= 1;;
+				tipTheScalesChoice();
+			}
+			else if (reply.equalsIgnoreCase("D"))
+			{
+				TTS -= 1;
+				tipTheScalesChoice();
+			}
+			else if (reply.equalsIgnoreCase("E"))
+			{
+				TTS += 1;
+				tipTheScalesChoice();
+			}
+			
+		} while (TTS>0);
+	}
+	
+	public static void tipTheScalesChoice()
+	{
+		System.out.println("You have " + TTS + " TTS would you like to \nA) Maximize the lowest or B) Re-roll");
 		String reply = console.next();
-		if (reply.equalsIgnoreCase("E"))
+		if (reply.equalsIgnoreCase("A") && TTS >= 2)
 		{
-			TTS = 2+1;
-			System.out.println("You have " + TTS + " TTS, would you like to A) Maximize the lowest roll or B) Re-roll the lowest?");
+			TTS =- 2;
+			tipTheScales_max();
+			
 		}
-		else if (reply.equalsIgnoreCase("B") ||reply.equalsIgnoreCase("C") || reply.equalsIgnoreCase("D")) {
-			TTS = 2-1;
-			System.out.println("You have " + TTS + " TTS would you like to A) Maximize the lowest roll or B) Re-roll the lowest?");
-		}
-		else if (reply.equalsIgnoreCase("E")){
-			TTS = 3;
-		}
-		String ttsReply = console.next();
-		if (ttsReply.equalsIgnoreCase("B"))
+		else if (reply.equalsIgnoreCase("B") && TTS >=1)
 		{
-			TTS = TTS - 1;
-			System.out.println("Your new rolls are: ");
+			tipTheScales_reroll();
+			TTS -= 1;
+			System.out.println("You have " + TTS + " TTS available.");
+			
+		}
+		else if (reply.equalsIgnoreCase("A") || reply.equalsIgnoreCase("B") && TTS == 0)
+		{
+			System.out.println("No TTS available");
+		}
+	}
+	
+	public static void diceCalc() {
 			int newDice = rand.nextInt(10)+1;
 			Integer lowDice = list.stream().min(Integer::compare).get();
 			if (lowDice > newDice)
@@ -125,16 +164,44 @@ public class chakraRoller {
 			}
 			
 		} 
-		else if (ttsReply.equalsIgnoreCase("A"))
+	
+	public static void tipTheScales_max()
+	{
+		int newDice = 10;
+		Integer lowDice = list.stream().min(Integer::compare).get();
+		list.remove(lowDice);
+		list.add(newDice);
+		int counter = 1;
+		for(int i =1 ; i<=counter; i++)
 		{
-			TTS = TTS - 2;
-			System.out.println("Your new rolls are: ");
-			int newDice = 10;
-			Integer lowDice = list.stream().min(Integer::compare).get();
+			if (newDice >=9)
+			{
+				newDice = rand.nextInt(10) + 1;
+				counter++;
+				
+				list.add(newDice);
+			}
+		}
+		int sum = list.stream().mapToInt(Integer::intValue).sum();
+		System.out.println("Your new rolls are: ");
+		System.out.println(list.toString());
+		System.out.println("Your new reserves are at : " + sum * 10);
+	}
+	
+	public static void tipTheScales_reroll()
+	{
+		int newDice = rand.nextInt(10) + 1;
+		Integer lowDice = list.stream().min(Integer::compare).get();
+		if (lowDice > newDice)
+		{
+			System.out.println(list);
+		}
+		else if (newDice > lowDice)
+		{
 			list.remove(lowDice);
 			list.add(newDice);
 			int counter = 1;
-			for(int i = 1; i<=counter; i++)
+			for(int i =1; i<=counter;i++)
 			{
 				if(newDice>=9)
 				{
@@ -143,11 +210,112 @@ public class chakraRoller {
 					list.add(newDice);
 				}
 			}
-			int sum = list.stream().mapToInt(Integer::intValue).sum();
-			System.out.println(list.toString());	
-			System.out.println("\nYour new chakra reserves are at: " + sum * 10);
-			System.out.println("You have " + TTS + " TTS remaining");
-		}
-		
 	}
+		int sum = list.stream().mapToInt(Integer::intValue).sum();
+		System.out.println(list.toString());	
+		System.out.println("\nYour new chakra reserves are at: " + sum * 10);
 }
+}
+
+/*System.out.println("Do you have a KKG? A) Elemental, B) Dual Elemental, C) Custom, D) Dojutsu, E) None");
+String reply = console.next();
+if (reply.equalsIgnoreCase("E"))
+{
+	TTS = 2+1;
+	System.out.println("You have " + TTS + " TTS, would you like to A) Maximize the lowest roll or B) Re-roll the lowest?");
+}
+else if (reply.equalsIgnoreCase("B") ||reply.equalsIgnoreCase("C") || reply.equalsIgnoreCase("D")) {
+	TTS = 2-1;
+	System.out.println("You have " + TTS + " TTS would you like to A) Maximize the lowest roll or B) Re-roll the lowest?");
+}
+else if (reply.equalsIgnoreCase("E")){
+	TTS = 3;
+}
+else if (reply.equalsIgnoreCase("A"))
+{
+	TTS = 2;
+	System.out.println("You have " + TTS + " TTS would you like to A) Maximize the lowest roll or B) Re-roll the lowest?");
+}
+String ttsReply = console.next();
+if (ttsReply.equalsIgnoreCase("B"))
+{
+	TTS = TTS - 1;
+	System.out.println("Your new rolls are: ");*/
+
+/*else if (ttsReply.equalsIgnoreCase("A"))
+{
+	TTS = TTS - 2;
+	System.out.println("Your new rolls are: ");
+	int newDice = 10;
+	Integer lowDice = list.stream().min(Integer::compare).get();
+	list.remove(lowDice);
+	list.add(newDice);
+	int counter = 1;
+	for(int i = 1; i<=counter; i++)
+	{
+		if(newDice>=9)
+		{
+			newDice = rand.nextInt(10)+1;
+			counter++;
+			list.add(newDice);
+		}
+	}
+	int sum = list.stream().mapToInt(Integer::intValue).sum();
+	System.out.println(list.toString());	
+	System.out.println("\nYour new chakra reserves are at: " + sum * 10);
+}
+if (TTS <=1)
+{
+	System.out.println("You have " + TTS + " TTS would you like to A) Maximize the lowest roll or B) Re-roll the lowest?");
+}
+if (ttsReply.equalsIgnoreCase("B"))
+{
+	TTS = TTS - 1;
+	System.out.println("Your new rolls are: ");
+	int newDice = rand.nextInt(10)+1;
+	Integer lowDice = list.stream().min(Integer::compare).get();
+	if (lowDice > newDice)
+	{
+		System.out.println(list);
+	}
+	else if (newDice > lowDice)
+	{
+		list.remove(lowDice);
+		list.add(newDice);
+		int counter = 1;
+		for(int i =1; i<=counter;i++)
+		{
+			if(newDice>=9)
+			{
+				newDice = rand.nextInt(10)+1;
+				counter++;
+				list.add(newDice);
+			}
+		}
+		int sum = list.stream().mapToInt(Integer::intValue).sum();
+		System.out.println(list.toString());	
+		System.out.println("\nYour new chakra reserves are at: " + sum * 10);
+	}
+	
+} 
+else if (ttsReply.equalsIgnoreCase("A"))
+{
+	TTS = TTS - 2;
+	System.out.println("Your new rolls are: ");
+	int newDice = 10;
+	Integer lowDice = list.stream().min(Integer::compare).get();
+	list.remove(lowDice);
+	list.add(newDice);
+	int counter = 1;
+	for(int i = 1; i<=counter; i++)
+	{
+		if(newDice>=9)
+		{
+			newDice = rand.nextInt(10)+1;
+			counter++;
+			list.add(newDice);
+		}
+	}
+	int sum = list.stream().mapToInt(Integer::intValue).sum();
+	System.out.println(list.toString());	
+	System.out.println("\nYour new chakra reserves are at: " + sum * 10); */

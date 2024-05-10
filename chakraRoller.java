@@ -120,7 +120,7 @@ public class chakraRoller {
 		String reply = console.next();
 		if (reply.equalsIgnoreCase("A") && TTS >= 2)
 		{
-			TTS =- 2;
+			TTS -= 2;
 			tipTheScales_max();
 			
 		}

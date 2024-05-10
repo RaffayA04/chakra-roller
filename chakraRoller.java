@@ -1,4 +1,4 @@
-package lab22;
+package Practice;
 import java.util.*;
 import java.util.Random.*;
 import java.util.function.Supplier;
@@ -82,8 +82,8 @@ public class chakraRoller {
 	
 	public static void tipTheScalesKKG()
 	{
-		do {
-			System.out.println("Do you have a KKG? A) Elemental, B) Dual Elemental, C) Custom, D) Dojutsu, E) None" );
+		
+			System.out.println("\nDo you have a KKG? A) Elemental, B) Dual Elemental, C) Custom, D) Dojutsu, E) None" );
 			String reply = console.next();
 			if (reply.equalsIgnoreCase("A")) 
 			{
@@ -111,29 +111,36 @@ public class chakraRoller {
 				tipTheScalesChoice();
 			}
 			
-		} while (TTS>0);
 	}
 	
 	public static void tipTheScalesChoice()
 	{
-		System.out.println("You have " + TTS + " TTS would you like to \nA) Maximize the lowest or B) Re-roll");
+		System.out.println("\nYou have " + TTS + " TTS would you like to \n\nA) Maximize the lowest or B) Re-roll");
 		String reply = console.next();
 		if (reply.equalsIgnoreCase("A") && TTS >= 2)
 		{
 			TTS -= 2;
 			tipTheScales_max();
+			if (TTS >= 1 )
+			
+			{
+				tipTheScalesChoice();
+			}
 			
 		}
 		else if (reply.equalsIgnoreCase("B") && TTS >=1)
 		{
 			tipTheScales_reroll();
 			TTS -= 1;
-			System.out.println("You have " + TTS + " TTS available.");
-			
+			if (TTS >=1)
+			{
+				tipTheScalesChoice();
+			}
 		}
-		else if (reply.equalsIgnoreCase("A") || reply.equalsIgnoreCase("B") && TTS == 0)
+		else if (reply.equalsIgnoreCase("A") && TTS <2)
 		{
-			System.out.println("No TTS available");
+			System.out.println("Not enough TTS, try again! ");
+			tipTheScalesChoice();
 		}
 	}
 	

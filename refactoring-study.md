@@ -149,3 +149,7 @@ Each has a test recording the current behavior, so a later fix will be a deliber
 ## What I would do differently
 
 I would start with the dice rules and leave the questions for last. I wrote this in the order a player sees it, so each rule ended up inside the menu option that needed it first, and when the next option needed the same rule, copying was the quickest way to get it. Writing one method that rolls, and printing its result somewhere else, would have prevented most of Problems 1 and 3. I would also delete old code instead of commenting it out. About 100 of the original file's 328 lines were earlier versions of methods that Git had already saved.
+
+## AI Disclosure
+
+I used AI to guide me through writing the detailed tests as well as making a skeleton of this .MD file. Parts of the refactoring logic were also guided through AI-Usage. Opus 5.5
